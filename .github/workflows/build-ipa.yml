@@ -8,18 +8,38 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip source
-        run: unzip -o ChaIP-source-v3.zip
-      - name: Build unsigned app
+      - name: Unzip ChaIP source
+        run: unzip -o ChaIP-source-v2.zip
+      - name: Build ChaIP
         run: |
           xcodebuild -project ChaIP.xcodeproj -scheme ChaIP -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
-      - name: Package IPA
+      - name: Package ChaIP IPA
         run: |
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/ChaIP.app Payload/
           zip -r ChaIP-unsigned.ipa Payload
-      - name: Upload IPA
+          rm -rf Payload
+      - name: Unzip KeDaSpeed source
+        run: |
+          mkdir -p KeDaSpeedApp
+          unzip -o KeDaSpeed-source.zip -d KeDaSpeedApp
+      - name: Build KeDaSpeed
+        run: |
+          xcodebuild -project KeDaSpeedApp/KeDaSpeed.xcodeproj -scheme KeDaSpeed -configuration Release -sdk iphoneos -derivedDataPath build-speed CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Package KeDaSpeed IPA
+        run: |
+          mkdir -p Payload
+          cp -R build-speed/Build/Products/Release-iphoneos/KeDaSpeed.app Payload/
+          zip -r KeDaSpeed-unsigned.ipa Payload
+          rm -rf Payload
+          ls -lh ChaIP-unsigned.ipa KeDaSpeed-unsigned.ipa
+      - name: Upload ChaIP IPA
         uses: actions/upload-artifact@v4
         with:
           name: ChaIP-unsigned-ipa
           path: ChaIP-unsigned.ipa
+      - name: Upload KeDaSpeed IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: KeDaSpeed-unsigned-ipa
+          path: KeDaSpeed-unsigned.ipa

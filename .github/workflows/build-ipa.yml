@@ -22,7 +22,7 @@ jobs:
       - name: Unzip KeDaSpeed source
         run: |
           mkdir -p KeDaSpeedApp
-          unzip -o KeDaSpeed-source.zip -d KeDaSpeedApp
+          unzip -o KeDaSpeed-source-v3.zip -d KeDaSpeedApp
       - name: Build KeDaSpeed
         run: |
           xcodebuild -project KeDaSpeedApp/KeDaSpeed.xcodeproj -scheme KeDaSpeed -configuration Release -sdk iphoneos -derivedDataPath build-speed CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build

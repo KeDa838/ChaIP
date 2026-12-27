@@ -7,9 +7,11 @@ workflows:
       - name: Build ChaIP
         script: |
           unzip -o ChaIP-source-v2.zip
-          xcodebuild -project ChaIP.xcodeproj -scheme ChaIP -configuration Release -sdk iphoneos -derivedDataPath build1 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          xcodebuild -project ChaIP.xcodeproj -scheme ChaIP -configuration Release -sdk iphoneos -archivePath build1/ChaIP.xcarchive ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive
+          ls -la build1/ChaIP.xcarchive/Products/Applications/ChaIP.app/
+          test -f build1/ChaIP.xcarchive/Products/Applications/ChaIP.app/ChaIP
           mkdir -p Payload
-          cp -R build1/Build/Products/Release-iphoneos/ChaIP.app Payload/
+          cp -R build1/ChaIP.xcarchive/Products/Applications/ChaIP.app Payload/
           zip -r ChaIP-unsigned.ipa Payload
           rm -rf Payload
       - name: Build KeDaSpeed
@@ -17,9 +19,11 @@ workflows:
           mkdir -p KeDaSpeedApp
           unzip -o KeDaSpeed-source-v3.zip -d KeDaSpeedApp
           cd KeDaSpeedApp
-          xcodebuild -project KeDaSpeed.xcodeproj -scheme KeDaSpeed -configuration Release -sdk iphoneos -derivedDataPath build2 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          xcodebuild -project KeDaSpeed.xcodeproj -scheme KeDaSpeed -configuration Release -sdk iphoneos -archivePath build2/KeDaSpeed.xcarchive ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive
+          ls -la build2/KeDaSpeed.xcarchive/Products/Applications/KeDaSpeed.app/
+          test -f build2/KeDaSpeed.xcarchive/Products/Applications/KeDaSpeed.app/KeDaSpeed
           mkdir -p Payload
-          cp -R build2/Build/Products/Release-iphoneos/KeDaSpeed.app Payload/
+          cp -R build2/KeDaSpeed.xcarchive/Products/Applications/KeDaSpeed.app Payload/
           zip -r ../KeDaSpeed-unsigned.ipa Payload
     artifacts:
       - ChaIP-unsigned.ipa

@@ -1,0 +1,25 @@
+name: Build IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip source
+        run: unzip -o ChaIP-source.zip
+      - name: Build unsigned app
+        run: |
+          xcodebuild -project ChaIP.xcodeproj -scheme ChaIP -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/ChaIP.app Payload/
+          zip -r ChaIP-unsigned.ipa Payload
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChaIP-unsigned-ipa
+          path: ChaIP-unsigned.ipa

@@ -1,0 +1,26 @@
+workflows:
+  build-ipa:
+    name: Build IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    scripts:
+      - name: Build ChaIP
+        script: |
+          unzip -o ChaIP-source-v2.zip
+          xcodebuild -project ChaIP.xcodeproj -scheme ChaIP -configuration Release -sdk iphoneos -derivedDataPath build1 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          mkdir -p Payload
+          cp -R build1/Build/Products/Release-iphoneos/ChaIP.app Payload/
+          zip -r ChaIP-unsigned.ipa Payload
+          rm -rf Payload
+      - name: Build KeDaSpeed
+        script: |
+          mkdir -p KeDaSpeedApp
+          unzip -o KeDaSpeed-source-v3.zip -d KeDaSpeedApp
+          cd KeDaSpeedApp
+          xcodebuild -project KeDaSpeed.xcodeproj -scheme KeDaSpeed -configuration Release -sdk iphoneos -derivedDataPath build2 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          mkdir -p Payload
+          cp -R build2/Build/Products/Release-iphoneos/KeDaSpeed.app Payload/
+          zip -r ../KeDaSpeed-unsigned.ipa Payload
+    artifacts:
+      - ChaIP-unsigned.ipa
+      - KeDaSpeed-unsigned.ipa

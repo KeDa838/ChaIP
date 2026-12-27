@@ -19,7 +19,7 @@ workflows:
         script: |
           set -e
           mkdir -p KeDaSpeedApp
-          unzip -o KeDaSpeed-source-v4.zip -d KeDaSpeedApp
+          unzip -o KeDaSpeed-source-v6.zip -d KeDaSpeedApp
           cd KeDaSpeedApp
           xcodebuild -project KeDaSpeed.xcodeproj -scheme KeDaSpeed -configuration Release -sdk iphoneos -archivePath build2/KeDaSpeed.xcarchive ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive
           ls -la build2/KeDaSpeed.xcarchive/Products/Applications/KeDaSpeed.app/

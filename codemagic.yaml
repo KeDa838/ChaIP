@@ -6,7 +6,8 @@ workflows:
     scripts:
       - name: Build ChaIP
         script: |
-          unzip -o ChaIP-source-v2.zip
+          set -e
+          unzip -o ChaIP-source-v4.zip
           xcodebuild -project ChaIP.xcodeproj -scheme ChaIP -configuration Release -sdk iphoneos -archivePath build1/ChaIP.xcarchive ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive
           ls -la build1/ChaIP.xcarchive/Products/Applications/ChaIP.app/
           test -f build1/ChaIP.xcarchive/Products/Applications/ChaIP.app/ChaIP
@@ -16,8 +17,9 @@ workflows:
           rm -rf Payload
       - name: Build KeDaSpeed
         script: |
+          set -e
           mkdir -p KeDaSpeedApp
-          unzip -o KeDaSpeed-source-v3.zip -d KeDaSpeedApp
+          unzip -o KeDaSpeed-source-v4.zip -d KeDaSpeedApp
           cd KeDaSpeedApp
           xcodebuild -project KeDaSpeed.xcodeproj -scheme KeDaSpeed -configuration Release -sdk iphoneos -archivePath build2/KeDaSpeed.xcarchive ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive
           ls -la build2/KeDaSpeed.xcarchive/Products/Applications/KeDaSpeed.app/

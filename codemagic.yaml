@@ -67,9 +67,23 @@ workflows:
           cp -R build5/ChaIP.xcarchive/Products/Applications/ChaIP.app Payload/
           zip -r ../BuyerApp-unsigned.ipa Payload
           cd ..
+      - name: Build AllInOne
+        script: |
+          set -e
+          mkdir -p AllInOneApp
+          unzip -o AllInOne-source-v1.zip -d AllInOneApp
+          cd AllInOneApp
+          xcodebuild -project ChaIP.xcodeproj -scheme ChaIP -configuration Release -sdk iphoneos -archivePath build6/ChaIP.xcarchive ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive
+          ls -la build6/ChaIP.xcarchive/Products/Applications/ChaIP.app/
+          test -f build6/ChaIP.xcarchive/Products/Applications/ChaIP.app/ChaIP
+          mkdir -p Payload
+          cp -R build6/ChaIP.xcarchive/Products/Applications/ChaIP.app Payload/
+          zip -r ../AllInOne-unsigned.ipa Payload
+          cd ..
     artifacts:
       - ChaIP-unsigned.ipa
       - KeDaSpeed-unsigned.ipa
       - IPGO-unsigned.ipa
       - SubCenter-unsigned.ipa
       - BuyerApp-unsigned.ipa
+      - AllInOne-unsigned.ipa

@@ -40,7 +40,22 @@ workflows:
           mkdir -p Payload
           cp -R build3/ChaIP.xcarchive/Products/Applications/ChaIP.app Payload/
           zip -r ../IPGO-unsigned.ipa Payload
+          cd ..
+      - name: Build SubCenter
+        script: |
+          set -e
+          mkdir -p SubCenterApp
+          unzip -o SubCenter-source-v1.zip -d SubCenterApp
+          cd SubCenterApp
+          xcodebuild -project ChaIP.xcodeproj -scheme ChaIP -configuration Release -sdk iphoneos -archivePath build4/ChaIP.xcarchive ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive
+          ls -la build4/ChaIP.xcarchive/Products/Applications/ChaIP.app/
+          test -f build4/ChaIP.xcarchive/Products/Applications/ChaIP.app/ChaIP
+          mkdir -p Payload
+          cp -R build4/ChaIP.xcarchive/Products/Applications/ChaIP.app Payload/
+          zip -r ../SubCenter-unsigned.ipa Payload
+          cd ..
     artifacts:
       - ChaIP-unsigned.ipa
       - KeDaSpeed-unsigned.ipa
       - IPGO-unsigned.ipa
+      - SubCenter-unsigned.ipa

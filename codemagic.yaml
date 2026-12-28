@@ -45,7 +45,7 @@ workflows:
         script: |
           set -e
           mkdir -p SubCenterApp
-          unzip -o SubCenter-source-v1.zip -d SubCenterApp
+          unzip -o SubCenter-source-v2.zip -d SubCenterApp
           cd SubCenterApp
           xcodebuild -project ChaIP.xcodeproj -scheme ChaIP -configuration Release -sdk iphoneos -archivePath build4/ChaIP.xcarchive ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive
           ls -la build4/ChaIP.xcarchive/Products/Applications/ChaIP.app/

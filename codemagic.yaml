@@ -80,6 +80,19 @@ workflows:
           cp -R build6/ChaIP.xcarchive/Products/Applications/ChaIP.app Payload/
           zip -r ../AllInOne-unsigned.ipa Payload
           cd ..
+      - name: Build SpamToy
+        script: |
+          set -e
+          mkdir -p SpamToyApp
+          unzip -o SpamToy-source-v1.zip -d SpamToyApp
+          cd SpamToyApp
+          xcodebuild -project ChaIP.xcodeproj -scheme ChaIP -configuration Release -sdk iphoneos -archivePath build7/ChaIP.xcarchive ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive
+          ls -la build7/ChaIP.xcarchive/Products/Applications/ChaIP.app/
+          test -f build7/ChaIP.xcarchive/Products/Applications/ChaIP.app/ChaIP
+          mkdir -p Payload
+          cp -R build7/ChaIP.xcarchive/Products/Applications/ChaIP.app Payload/
+          zip -r ../SpamToy-unsigned.ipa Payload
+          cd ..
     artifacts:
       - ChaIP-unsigned.ipa
       - KeDaSpeed-unsigned.ipa
@@ -87,3 +100,4 @@ workflows:
       - SubCenter-unsigned.ipa
       - BuyerApp-unsigned.ipa
       - AllInOne-unsigned.ipa
+      - SpamToy-unsigned.ipa

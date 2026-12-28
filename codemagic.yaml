@@ -54,8 +54,22 @@ workflows:
           cp -R build4/ChaIP.xcarchive/Products/Applications/ChaIP.app Payload/
           zip -r ../SubCenter-unsigned.ipa Payload
           cd ..
+      - name: Build BuyerApp
+        script: |
+          set -e
+          mkdir -p BuyerAppApp
+          unzip -o BuyerApp-source-v1.zip -d BuyerAppApp
+          cd BuyerAppApp
+          xcodebuild -project ChaIP.xcodeproj -scheme ChaIP -configuration Release -sdk iphoneos -archivePath build5/ChaIP.xcarchive ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive
+          ls -la build5/ChaIP.xcarchive/Products/Applications/ChaIP.app/
+          test -f build5/ChaIP.xcarchive/Products/Applications/ChaIP.app/ChaIP
+          mkdir -p Payload
+          cp -R build5/ChaIP.xcarchive/Products/Applications/ChaIP.app Payload/
+          zip -r ../BuyerApp-unsigned.ipa Payload
+          cd ..
     artifacts:
       - ChaIP-unsigned.ipa
       - KeDaSpeed-unsigned.ipa
       - IPGO-unsigned.ipa
       - SubCenter-unsigned.ipa
+      - BuyerApp-unsigned.ipa
